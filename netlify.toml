@@ -1,0 +1,21 @@
+# Netlify configuratie voor de Ard Bruin CRM
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# /api/* wordt afgehandeld door de serverless functions
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# Single Page App: alle overige routes naar index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
